@@ -1,15 +1,27 @@
 <?php
+session_start();
 include 'db.php';
 
-$name = $_POST['name'];
-$price = $_POST['price'];
-$image = $_POST['image'];
-$category = $_POST['category'];
+// Check if user is admin
+if (!isset($_SESSION['is_admin']) || $_SESSION['is_admin'] != 1) {
+    header('Location: index.php');
+    exit();
+}
 
-$query = "INSERT INTO products(name, price, image, category)
-VALUES('$name', '$price', '$image', '$category')";
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $name = mysqli_real_escape_string($conn, $_POST['name']);
+    $price = mysqli_real_escape_string($conn, $_POST['price']);
+    $image = mysqli_real_escape_string($conn, $_POST['image']);
+    $category = mysqli_real_escape_string($conn, $_POST['category']);
 
-mysqli_query($conn, $query);
+    $query = "INSERT INTO products(name, price, image, category)
+    VALUES('$name', '$price', '$image', '$category')";
 
-header('Location: products.php');
+    if (mysqli_query($conn, $query)) {
+        header('Location: admin.php?success=1');
+    } else {
+        header('Location: admin.php?error=1');
+    }
+    exit();
+}
 ?>

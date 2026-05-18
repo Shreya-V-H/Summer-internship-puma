@@ -14,19 +14,21 @@ session_start();
     <h1>PUMA</h1>
 
     <ul>
+        <li><a href="index.php">Home</a></li>
+        <li><a href="products.php">Products</a></li>
          <?php
             if(isset($_SESSION['username'])) {
+                echo "<li><a href='cart.php'>Cart</a></li>";
+                if(isset($_SESSION['is_admin']) && $_SESSION['is_admin'] == 1) {
+                    echo "<li><a href='admin.php'>Admin</a></li>";
+                }
                 echo "<li><a href='#'>Welcome, ".$_SESSION['username']."</a></li>";
+                echo "<li><a href='logout.php'>Logout</a></li>";
             }
             else {
                 echo "<li><a href='login.php'>Login</a></li>";
             }
         ?>
-        <li><a href="index.php">Home</a></li>
-        <li><a href="products.php">Products</a></li>
-        <li><a href="cart.php">Cart</a></li>
-        <li><a href="admin.php">Admin</a></li>
-        <li><a href="logout.php">Logout</a></li>
     </ul>
 </nav>
 
