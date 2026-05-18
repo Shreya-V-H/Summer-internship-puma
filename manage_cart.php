@@ -36,7 +36,7 @@ if ($action == 'add') {
     
     echo json_encode(['success' => true, 'message' => 'Added to cart']);
 }
-}
+
 else if ($action == 'update') {
     $quantity = intval($_POST['quantity'] ?? 0);
     

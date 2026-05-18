@@ -49,16 +49,10 @@ while($row = mysqli_fetch_assoc($result)) {
 
     <p class="price">₹<?php echo $row['price']; ?></p>
 
-    <div class="cart-controls">
-        <div class="quantity-control">
-            <button class="qty-btn minus" onclick="decreaseQty(<?php echo $row['id']; ?>)">−</button>
-            <span class="qty-display" id="qty-<?php echo $row['id']; ?>">0</span>
-            <button class="qty-btn plus" onclick="increaseQty(<?php echo $row['id']; ?>)">+</button>
-        </div>
-        <button class="add-to-cart-btn" onclick="addToCartLoggedIn(<?php echo $row['id']; ?>, '<?php echo $row['name']; ?>', <?php echo $row['price']; ?>)">
-            Add to Cart
-        </button>
-    </div>
+    <button class="add-to-cart-btn"
+    onclick="addToCartLoggedIn(<?php echo $row['id']; ?>)">
+        Add to Cart
+    </button>
 </div>
 
 <?php

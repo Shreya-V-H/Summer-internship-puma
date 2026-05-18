@@ -938,3 +938,134 @@ footer a:hover {
 ::-webkit-scrollbar-thumb:hover {
     background: #b91230;
 }
+/* =========================
+   CART PAGE FIXED DESIGN
+   ========================= */
+
+.cart-container {
+    display: flex;
+    gap: 30px;
+    padding: 30px;
+    align-items: flex-start;
+}
+
+.cart-items {
+    flex: 3;
+}
+
+.cart-item {
+    background: #1f1f1f;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border: 1px solid #333;
+}
+
+.cart-item-image img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.cart-item-details {
+    flex: 1;
+    margin-left: 20px;
+}
+
+.cart-item-name {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.price {
+    color: #ff2c2c;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.cart-qty {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.qty-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+    background: crimson;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.qty-btn:hover {
+    background: darkred;
+}
+
+.qty-display {
+    font-size: 22px;
+    color: white;
+    min-width: 25px;
+    text-align: center;
+}
+
+.cart-remove {
+    background: red;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.cart-remove:hover {
+    background: darkred;
+}
+
+.cart-summary {
+    flex: 1;
+    background: #1f1f1f;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #333;
+
+    position: sticky;
+    top: 100px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.summary-item.total {
+    font-size: 28px;
+    color: white;
+    font-weight: bold;
+}
+
+.checkout-btn {
+    width: 100%;
+    margin-top: 20px;
+    background: green;
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.checkout-btn:hover {
+    background: darkgreen;
+}
